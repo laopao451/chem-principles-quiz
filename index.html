@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>化工原理 · 刷题思维导图</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">⚗</div>
+        <div class="brand-text">
+          <h1>化工原理 · 刷题思维导图</h1>
+          <p id="brandSub">6 大章节 · 知识点导图 · 错题本</p>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-view="map">思维导图</button>
+        <button class="tab" data-view="wrong">错题本<span class="tab-pill zero" id="wrongCount">0</span></button>
+        <button class="tab" data-view="stats">学习数据</button>
+      </nav>
+      <div class="searchbox" id="searchBox">
+        <span class="search-ico">🔍</span>
+        <input id="searchInput" type="search" placeholder="搜索题目 / 知识点…" autocomplete="off" />
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 思维导图视图 -->
+      <section class="view view-map active" id="view-map">
+        <div class="map-pane" id="mapPane">
+          <div class="map-top">
+            <div class="map-tip">点击节点开始刷题 · 滚轮缩放 / 拖动平移</div>
+            <div class="map-tools">
+              <button id="btnZoomIn" title="放大">＋</button>
+              <button id="btnZoomOut" title="缩小">－</button>
+              <button id="btnFit" title="适应窗口">⤢</button>
+            </div>
+          </div>
+          <svg id="mindmap" class="mindmap" aria-label="化工原理知识点思维导图"></svg>
+          <div class="map-bottom">
+            <div class="legend">
+              <span><i class="dot done"></i>数字 = 已练 / 总题数</span>
+              <span><i class="dot mastered"></i>最近答对</span>
+              <span><i class="dot wrong"></i>最近答错</span>
+            </div>
+            <button class="fab" id="btnRandom">🎲 随机 20 题</button>
+          </div>
+        </div>
+
+        <!-- 刷题面板 -->
+        <aside class="quiz-pane closed" id="quizPane">
+          <div class="quiz-head">
+            <button class="icon-btn" id="btnQuizBack" title="返回导图">←</button>
+            <div class="quiz-title">
+              <h2 id="quizTitle">—</h2>
+              <p id="quizSubtitle">—</p>
+            </div>
+            <button class="icon-btn" id="btnQuizClose" title="关闭">✕</button>
+          </div>
+          <div class="quiz-toolbar">
+            <div class="chips" id="typeChips"></div>
+            <button class="shuffle-btn" id="btnShuffle" title="切换随机顺序">🔀 顺序</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="quiz-body" id="quizBody"></div>
+          <div class="quiz-foot" id="quizFoot">
+            <button class="btn ghost" id="btnPrev">← 上一题</button>
+            <span class="quiz-pos" id="quizPos">0 / 0</span>
+            <button class="btn primary" id="btnNext">下一题 →</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 错题本 -->
+      <section class="view view-wrong" id="view-wrong">
+        <div class="page-head">
+          <div>
+            <h2>错题本</h2>
+            <p id="wrongSubtitle">最近一次答错的题目会出现在这里；重做答对后自动移出。</p>
+          </div>
+          <button class="btn primary" id="btnPracticeWrong">重新练习全部错题</button>
+        </div>
+        <div class="wrong-list" id="wrongList"></div>
+      </section>
+
+      <!-- 学习数据 -->
+      <section class="view view-stats" id="view-stats">
+        <div class="page-head">
+          <div>
+            <h2>学习数据</h2>
+            <p>进度保存在本机浏览器中（localStorage），换浏览器或清缓存会丢失。</p>
+          </div>
+          <button class="btn ghost danger" id="btnReset">重置所有数据</button>
+        </div>
+        <div class="stat-cards" id="statCards"></div>
+        <div class="stats-section">
+          <h3>各章节进度</h3>
+          <div class="chapter-stats" id="chapterStats"></div>
+        </div>
+        <div class="stats-section">
+          <h3>薄弱知识点（正确率 &lt; 70%，累计作答 ≥ 3 次）</h3>
+          <div class="weak-list" id="weakList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data-meta.js"></script>
+  <script src="data-fluid.js"></script>
+  <script src="data-heat.js"></script>
+  <script src="data-absorption.js"></script>
+  <script src="data-distill.js"></script>
+  <script src="data-drying-reaction.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
